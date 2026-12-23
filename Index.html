@@ -1,0 +1,197 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ExamCheck AI</title>
+
+<style>
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  background: #f1f5f9;
+
+  margin: 0;
+
+  padding: 20px;
+
+  color: #172554;
+
+}
+
+.container {
+
+  max-width: 600px;
+
+  margin: auto;
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+}
+
+h1 { color: #1746a2; text-align: center; }
+
+input, textarea, select, button {
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  margin: 8px 0 16px;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  font-size: 16px;
+
+}
+
+textarea { min-height: 90px; }
+
+button {
+
+  background: #1746a2;
+
+  color: white;
+
+  border: 0;
+
+  font-weight: bold;
+
+}
+
+#result {
+
+  background: #e0f2fe;
+
+  padding: 15px;
+
+  border-radius: 8px;
+
+  white-space: pre-wrap;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 ExamCheck AI</h1>
+
+<p style="text-align:center">Your simple exam checking assistant</p>
+
+<label>Student name</label>
+
+<input id="student" placeholder="Enter student name">
+
+<label>Subject</label>
+
+<select id="subject">
+
+<option>English</option>
+
+<option>Mathematics</option>
+
+<option>Science</option>
+
+<option>History</option>
+
+<option>Other</option>
+
+</select>
+
+<label>Question</label>
+
+<textarea id="question" placeholder="Enter the question"></textarea>
+
+<label>Correct answer / Answer key</label>
+
+<textarea id="key" placeholder="Enter the correct answer"></textarea>
+
+<label>Student's answer</label>
+
+<textarea id="answer" placeholder="Enter student's answer"></textarea>
+
+<label>Maximum marks</label>
+
+<input id="marks" type="number" value="5" min="1">
+
+<button onclick="checkAnswer()">Check answer</button>
+
+<div id="result">Your result will appear here.</div>
+
+<p><small>Demo version: this uses keyword matching, not AI. It does not read uploaded papers or grade handwriting yet.</small></p>
+
+</div>
+
+<script>
+
+function checkAnswer() {
+
+  const student = document.getElementById("student").value || "Student";
+
+  const key = document.getElementById("key").value.trim().toLowerCase();
+
+  const answer = document.getElementById("answer").value.trim().toLowerCase();
+
+  const max = Math.max(1, Number(document.getElementById("marks").value) || 5);
+
+  if (!key || !answer) {
+
+    document.getElementById("result").textContent =
+
+      "Please enter both the answer key and student's answer.";
+
+    return;
+
+  }
+
+  const words = key.match(/[a-z0-9]+/g) || [];
+
+  const keywords = [...new Set(words.filter(w => w.length > 2))];
+
+  const matched = keywords.filter(w => answer.includes(w)).length;
+
+  const score = keywords.length
+
+    ? Math.round((matched / keywords.length) * max * 100) / 100
+
+    : 0;
+
+  document.getElementById("result").textContent =
+
+    "Student: " + student +
+
+    "\nMarks: " + score + " / " + max +
+
+    "\nMatching keywords: " + matched + " / " + keywords.length +
+
+    "\n\nPlease review the answer manually before awarding marks.";
+
+}
+
+</script>
+
+</body>
+
+</html>
